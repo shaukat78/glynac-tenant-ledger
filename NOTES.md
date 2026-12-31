@@ -1,0 +1,10 @@
+- Prioritized exact money arithmetic, tenant isolation, partial valid bulk ingestion, idempotency, as-of balances, and append-only corrections.
+- Decimal strings become integer cents; USD/EUR/GBP/INR are separately aggregated, never converted or netted together.
+- Tenant and actor come from API-key identity, not request bodies; reader keys expose balances only.
+- SQLite serializes writes with BEGIN IMMEDIATE; unique tenant/reference and tenant/reversal constraints protect retries and concurrent corrections.
+- Reversals copy original movements and invert their effect on the reversal date; both original and correction remain auditable.
+- Negative balances are permitted because late postings can be valid; reserve/overdraft business policies need explicit requirements.
+- At 100x, migrate to PostgreSQL, add bounded ingestion queues, tenant/date partitioning and indexed/materialized summaries; SQLite has one writer.
+- Skip bank reconciliation, fraud detection, full authentication/key rotation, operational monitoring, and immutable external audit storage.
+- Historical balance uses effective date, not knowledge-at-time; offset pagination is not snapshot-stable under new postings, and large integer totals need capacity controls.
+- Demo keys are local only; replace with managed secrets, TLS, rate limits, tenant-level authorization and backups before production.
